@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection: users can read/write their own profile; Admin Panel can approve dealers
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if true;
+    }
+
+    // Orders: anyone in demo/customer flow can create & read orders; Admin Panel updates status live
+    match /orders/{orderId} {
+      allow read, create, update: if true;
+    }
+
+    // Service bookings: customers create bookings; Admin Panel assigns technician & updates status
+    match /service_bookings/{ticketId} {
+      allow read, create, update: if true;
+    }
+
+    // Notifications feed
+    match /notifications/{notifId} {
+      allow read, create, update: if true;
+    }
+  }
+}

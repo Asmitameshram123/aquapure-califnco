@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>{{ app_name }} — Mobile App</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/static/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/images/icon-192.png" />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet (Free OpenStreetMap Maps) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Razorpay Checkout (Test Mode) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Firebase Compat SDKs (Auth, Firestore, Cloud Messaging) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <div class="app-shell" id="appShell">
+      <!-- Top App Bar -->
+      <header class="top-bar">
+        <div class="brand-cluster">
+          <img src="/static/images/icon-192.png" alt="AquaPure" class="brand-logo" />
+          <div>
+            <div class="brand-title">AquaPure</div>
+            <div class="brand-sub" id="roleBadge">Customer Store</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <button class="icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+            <span>🔔</span>
+            <span class="dot-badge hidden" id="notifBadge">0</span>
+          </button>
+          <button class="pill-btn" id="authActionBtn">Sign In</button>
+        </div>
+      </header>
+
+      <!-- Firebase / Mode Status Strip -->
+      <div class="mode-banner" id="modeBanner">
+        <span id="modeBannerText">Connecting to Firebase...</span>
+      </div>
+
+      <!-- Main Scrollable Content -->
+      <main class="main-content" id="mainContent">
+
+        <!-- ==================== TAB 1: HOME / CATALOG ==================== -->
+        <section class="tab-view active" id="tab-home">
+          <!-- Hero Promo Card -->
+          <div class="hero-card animate-fade-up">
+            <div class="hero-copy">
+              <span class="hero-chip" id="heroChip">54+ Genuine Models</span>
+              <h1 id="heroHeading">Pure Water, Zero Compromise</h1>
+              <p id="heroSub">RO+UV+Copper purifiers, dispensers, pumps & spares with live order tracking.</p>
+            </div>
+            <div class="hero-cta-row">
+              <button class="btn-light-sm" onclick="switchTab('service')">Book RO Service</button>
+              <button class="btn-outline-light-sm" id="heroDealerBtn" onclick="openAuthModal('dealer')">Dealer Portal</button>
+            </div>
+          </div>
+
+          <!-- Search & Sort Bar -->
+          <div class="search-row">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="search" id="searchInput" placeholder="Search 50+ purifiers, pumps, filters..." autocomplete="off" />
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price_asc">Price: Low-High</option>
+              <option value="price_desc">Price: High-Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="category-strip" id="categoryStrip">
+            <button class="cat-pill active" data-cat="All">All (54)</button>
+            <button class="cat-pill" data-cat="Purifiers">Purifiers</button>
+            <button class="cat-pill" data-cat="Dispensers">Dispensers</button>
+            <button class="cat-pill" data-cat="Pumps">Pumps</button>
+            <button class="cat-pill" data-cat="Filters">Filters</button>
+            <button class="cat-pill" data-cat="Spares">Spares</button>
+          </div>
+
+          <!-- Dealer Wholesale Banner (shown when logged in as Dealer) -->
+          <div class="dealer-strip hidden" id="dealerStrip">
+            <div>
+              <strong id="dealerStripTitle">Dealer Wholesale Mode Active</strong>
+              <div class="small-muted" id="dealerStripDesc">Showing factory wholesale rates & bulk ordering.</div>
+            </div>
+            <span class="wholesale-tag">WHOLESALE</span>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="catalog-meta">
+            <span id="catalogCount">54 products</span>
+            <span class="small-muted" id="priceModeLabel">Retail MRP Pricing</span>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <!-- ==================== TAB 2: CART & CHECKOUT ==================== -->
+        <section class="tab-view" id="tab-cart">
+          <div class="section-header">
+            <h2>Your Cart</h2>
+            <button class="text-btn danger" id="clearCartBtn">Clear</button>
+          </div>
+
+          <div id="cartEmptyState" class="empty-card hidden">
+            <div class="empty-emoji">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Explore 54+ water purifiers, filters, pumps, and genuine spares.</p>
+            <button class="btn-primary" onclick="switchTab('home')">Browse Catalog</button>
+          </div>
+
+          <div id="cartFilledState">
+            <div class="cart-list" id="cartList"></div>
+
+            <!-- Referral Code Box (Bonus Feature) -->
+            <div class="card-box">
+              <div class="card-title-row">
+                <span>🎁 Referral / Promo Code</span>
+                <span class="hint-chip">Try: AQUA250</span>
+              </div>
+              <div class="inline-input-row">
+                <input type="text" id="referralInput" placeholder="Enter referral code (₹250 off)" />
+                <button class="btn-secondary-sm" id="applyReferralBtn">Apply</button>
+              </div>
+              <div class="small-muted" id="referralFeedback"></div>
+            </div>
+
+            <!-- Delivery Address + OpenStreetMap Pin Picker -->
+            <div class="card-box">
+              <div class="card-title-row">
+                <span>📍 Delivery Location (OpenStreetMap)</span>
+                <button class="text-btn" id="detectGpsBtn">Use GPS</button>
+              </div>
+              <div class="inline-input-row">
+                <input type="text" id="checkoutMapSearch" placeholder="Search city, area, pincode..." />
+                <button class="btn-secondary-sm" id="checkoutMapSearchBtn">Find</button>
+              </div>
+              <div id="checkoutMap" class="osm-map"></div>
+              <div class="coords-pill" id="checkoutCoords">Pin: 19.0760, 72.8777 (Tap map to adjust)</div>
+              <textarea id="checkoutAddress" rows="2" placeholder="Full street address, flat/shop no., landmark..."></textarea>
+              <div class="form-two-col">
+                <input type="text" id="checkoutName" placeholder="Full Name" />
+                <input type="tel" id="checkoutPhone" placeholder="Mobile (+91...)" />
+              </div>
+              <input type="email" id="checkoutEmail" placeholder="Email for receipt (EmailJS)" />
+            </div>
+
+            <!-- Bill Summary -->
+            <div class="card-box bill-box">
+              <div class="bill-row"><span>Subtotal</span><strong id="billSubtotal">₹0</strong></div>
+              <div class="bill-row"><span>Delivery</span><span class="green-text">FREE</span></div>
+              <div class="bill-row hidden" id="billDiscountRow"><span>Referral Discount</span><span class="green-text" id="billDiscount">-₹0</span></div>
+              <div class="bill-divider"></div>
+              <div class="bill-row total"><span>Total Payable</span><strong id="billTotal">₹0</strong></div>
+              <button class="btn-primary full-width" id="razorpayPayBtn">Pay & Place Order (Razorpay Test)</button>
+              <div class="small-center-muted">Secured by Razorpay Test Mode · Syncs live to Firestore & Admin</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: ORDERS ==================== -->
+        <section class="tab-view" id="tab-orders">
+          <div class="section-header">
+            <h2>Order History</h2>
+            <span class="live-pill"><span class="pulse-dot"></span> Live Sync</span>
+          </div>
+          <div id="ordersList" class="stack-list"></div>
+        </section>
+
+        <!-- ==================== TAB 4: SERVICE BOOKING ==================== -->
+        <section class="tab-view" id="tab-service">
+          <div class="section-header">
+            <h2>Service Desk & Booking</h2>
+            <span class="badge-soft">Doorstep 24h</span>
+          </div>
+
+          <form id="serviceForm" class="card-box stack-form">
+            <label>Service Type</label>
+            <select id="srvType" required>
+              <option value="RO Installation">New RO Installation</option>
+              <option value="Filter & Membrane Replacement">Filter & Membrane Replacement</option>
+              <option value="Annual Maintenance (AMC)">Annual Maintenance (AMC)</option>
+              <option value="Water Leakage / Low Flow Repair">Water Leakage / Low Flow Repair</option>
+              <option value="TDS Testing & Quality Check">TDS Testing & Quality Check</option>
+            </select>
+
+            <label>Purifier Model</label>
+            <select id="srvModel" required></select>
+
+            <div class="form-two-col">
+              <div>
+                <label>Preferred Date</label>
+                <input type="date" id="srvDate" required />
+              </div>
+              <div>
+                <label>Time Slot</label>
+                <select id="srvSlot" required>
+                  <option value="10:00 AM - 12:00 PM">10 AM - 12 PM</option>
+                  <option value="12:00 PM - 03:00 PM">12 PM - 03 PM</option>
+                  <option value="03:00 PM - 06:00 PM">03 PM - 06 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <label>Service Location (Tap map or enter address)</label>
+            <div id="serviceMap" class="osm-map sm"></div>
+            <textarea id="srvAddress" rows="2" placeholder="House / Flat / Office address..." required></textarea>
+
+            <div class="form-two-col">
+              <input type="text" id="srvName" placeholder="Contact Name" required />
+              <input type="tel" id="srvPhone" placeholder="Phone Number" required />
+            </div>
+            <input type="text" id="srvNotes" placeholder="Issue details (optional, e.g. high TDS / pump noise)" />
+
+            <button type="submit" class="btn-primary full-width">Confirm Service Booking</button>
+          </form>
+
+          <div class="section-header mt-16">
+            <h3>Your Service Requests</h3>
+          </div>
+          <div id="serviceList" class="stack-list"></div>
+        </section>
+
+        <!-- ==================== TAB 5: PROFILE & DEALER ==================== -->
+        <section class="tab-view" id="tab-profile">
+          <div class="profile-hero card-box">
+            <div class="avatar-circle" id="profileAvatar">A</div>
+            <div class="profile-meta">
+              <h3 id="profileName">Guest Shopper</h3>
+              <p id="profileEmail">Sign in to sync orders with Firebase</p>
+              <div class="chip-row">
+                <span class="role-chip" id="profileRoleChip">Customer</span>
+                <span class="status-chip hidden" id="dealerStatusChip">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Referral Card (Bonus Feature) -->
+          <div class="card-box referral-card">
+            <div>
+              <div class="small-muted">Your Referral Code (Earn ₹250 credit)</div>
+              <div class="ref-code" id="myReferralCode">AQUA-GUEST</div>
+            </div>
+            <button class="btn-secondary-sm" id="copyRefBtn">Copy & Share</button>
+          </div>
+
+          <!-- Push Notification & Preferences -->
+          <div class="card-box stack-form">
+            <div class="pref-row">
+              <div>
+                <strong>Push Alerts (Firebase FCM)</strong>
+                <div class="small-muted" id="fcmStatusText">Enable browser/Android order alerts</div>
+              </div>
+              <button class="btn-secondary-sm" id="enablePushBtn">Enable</button>
+            </div>
+            <div class="pref-row">
+              <div>
+                <strong>Dark Mode Theme</strong>
+                <div class="small-muted">Easy on eyes at night</div>
+              </div>
+              <button class="btn-secondary-sm" id="profileDarkBtn">Toggle</button>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card-box stack-form">
+            <button class="btn-primary full-width" id="profileAuthBtn">Login / Switch Role (Customer or Dealer)</button>
+            <button class="btn-outline full-width hidden" id="logoutBtn">Sign Out</button>
+            <button class="btn-outline full-width" id="openFirebaseSetupBtn">Configure Firebase Keys (Quick Paste)</button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+          <span class="nav-ico">🏠</span><span>Shop</span>
+        </button>
+        <button class="nav-item" data-tab="cart" onclick="switchTab('cart')">
+          <span class="nav-ico">🛒</span>
+          <span>Cart</span>
+          <span class="nav-badge hidden" id="cartBadge">0</span>
+        </button>
+        <button class="nav-item" data-tab="orders" onclick="switchTab('orders')">
+          <span class="nav-ico">📦</span><span>Orders</span>
+        </button>
+        <button class="nav-item" data-tab="service" onclick="switchTab('service')">
+          <span class="nav-ico">🛠️</span><span>Service</span>
+        </button>
+        <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+          <span class="nav-ico">👤</span><span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL SHEET ==================== -->
+  <div class="modal-overlay hidden" id="productModal">
+    <div class="bottom-sheet">
+      <button class="sheet-close" onclick="closeProductModal()">✕</button>
+      <div class="detail-img-wrap" id="detailImgWrap" title="Tap to zoom">
+        <img id="detailImg" src="" alt="Product" />
+        <span class="zoom-hint">🔍 Tap to zoom</span>
+      </div>
+      <div class="detail-body">
+        <div class="detail-top-meta">
+          <span class="cat-tag" id="detailCat">Purifiers</span>
+          <span class="rating-tag" id="detailRating">★ 4.8</span>
+        </div>
+        <h2 id="detailName">Product Name</h2>
+        <p class="small-muted" id="detailTagline"></p>
+        <div class="detail-price-box">
+          <span class="price-now" id="detailPrice">₹13,490</span>
+          <span class="price-mrp" id="detailMrp">₹19,990</span>
+          <span class="discount-pill" id="detailDiscount">32% OFF</span>
+        </div>
+        <p class="detail-desc" id="detailDesc"></p>
+        <div class="specs-grid" id="detailSpecs"></div>
+        <div class="detail-warranty" id="detailWarranty"></div>
+
+        <!-- Bulk Quick Add for Dealers -->
+        <div class="bulk-bar hidden" id="detailBulkBar">
+          <span>Bulk Pack:</span>
+          <button class="bulk-btn" onclick="addDetailToCart(5)">+5</button>
+          <button class="bulk-btn" onclick="addDetailToCart(10)">+10</button>
+          <button class="bulk-btn" onclick="addDetailToCart(25)">+25</button>
+        </div>
+
+        <button class="btn-primary full-width" id="detailAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMAGE LIGHTBOX / ZOOM MODAL (Bonus) ==================== -->
+  <div class="lightbox-overlay hidden" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close">✕</button>
+    <img id="lightboxImg" src="" alt="Zoomed product" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ==================== AUTH MODAL (Customer & Dealer) ==================== -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="dialog-card">
+      <button class="sheet-close" onclick="closeAuthModal()">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-mode="customer" onclick="setAuthRole('customer')">Customer</button>
+        <button class="auth-tab" data-mode="dealer" onclick="setAuthRole('dealer')">Dealer (Wholesale)</button>
+      </div>
+      <h3 id="authTitle">Sign In as Customer</h3>
+      <p class="small-muted" id="authSubtitle">Access order history, service booking & referral rewards.</p>
+
+      <div class="auth-action-switch">
+        <button class="mode-pill active" id="authLoginModeBtn" onclick="setAuthAction('login')">Login</button>
+        <button class="mode-pill" id="authSignupModeBtn" onclick="setAuthAction('signup')">Create Account</button>
+      </div>
+
+      <form id="authForm" class="stack-form">
+        <input type="text" id="authName" class="hidden" placeholder="Full Name / Business Name" />
+        <input type="tel" id="authPhone" class="hidden" placeholder="Phone Number (+91...)" />
+        <input type="text" id="authDealerCompany" class="hidden" placeholder="Firm / Shop Name (for Dealer Approval)" />
+        <input type="text" id="authDealerCity" class="hidden" placeholder="City & GST / Trade License (Optional)" />
+        <input type="email" id="authEmail" placeholder="Email Address" required />
+        <input type="password" id="authPassword" placeholder="Password (min 6 chars)" required minlength="6" />
+        <button type="submit" class="btn-primary full-width" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div class="small-center-muted mt-8" id="authHint">
+        Dealers start in <strong>Pending</strong> state until approved in the live Admin Panel.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATIONS DRAWER ==================== -->
+  <div class="modal-overlay hidden" id="notifModal">
+    <div class="bottom-sheet">
+      <button class="sheet-close" onclick="closeNotifModal()">✕</button>
+      <h3>Notifications & Alerts</h3>
+      <div id="notifList" class="stack-list mt-8"></div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK FIREBASE CONFIG MODAL ==================== -->
+  <div class="modal-overlay hidden" id="firebaseSetupModal">
+    <div class="dialog-card">
+      <button class="sheet-close" onclick="closeFirebaseSetup()">✕</button>
+      <h3>Connect Firebase Project</h3>
+      <p class="small-muted">Paste your Firebase Web Config JSON (from Firebase Console → Project Settings → Web App) or set it in <code>.env</code>.</p>
+      <textarea id="firebaseJsonInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+      <div class="form-two-col mt-8">
+        <button class="btn-outline" onclick="clearSavedFirebase()">Reset</button>
+        <button class="btn-primary" onclick="saveFirebaseJson()">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    window.__INITIAL_CONFIG__ = {{ client_config | tojson }};
+  </script>
+  <script src="/static/js/firebase-bridge.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

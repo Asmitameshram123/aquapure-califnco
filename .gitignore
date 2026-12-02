@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Secrets & Environment
+.env
+*.env.local
+firebase-service-account.json
+ai_automation/output/*.jpg
+ai_automation/output/*.png
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker / n8n local data
+ai_automation/n8n_data/
+
+.pytest_cache/

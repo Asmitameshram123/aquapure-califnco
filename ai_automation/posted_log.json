@@ -1,0 +1,17 @@
+[
+  {
+    "timestamp": "2026-12-01T23:16:24.261124",
+    "product_id": "PUR-001",
+    "product_name": "AquaPure Royale RO+UV+UF+TDS 12L",
+    "caption_source": "local-template-fallback",
+    "image_source": "local-studio-render",
+    "host_source": "dry-run",
+    "image_path": "C:\\Users\\tejas_q8caleq\\OneDrive\\Desktop\\Califnco_task\\ai_automation\\output\\PUR-001_20261201_231624.png",
+    "public_url": "file://C:\\Users\\tejas_q8caleq\\OneDrive\\Desktop\\Califnco_task\\ai_automation\\output\\PUR-001_20261201_231624.png",
+    "instagram_result": {
+      "status": "dry_run",
+      "note": "Skipped Meta Graph API publish in --dry-run mode."
+    },
+    "caption_preview": "💧 Upgrade to pure, healthy hydration with the AquaPure Royale RO+UV+UF+TDS 12L!\n\n✨ 7-stage smart RO with digital TDS display\n🛡️ 1 Year Onsite + 3 Years Free Service Check | Special Price: ₹13490\n\nOrder directly on the AquaPure App with doorstep installation & live tracking!\n\n#AquaPure #WaterPurifier #ROWater #CleanDrinkingWater #HealthyHome #PureWater #KitchenUpgrade #CopperWater #AlkalineWater #IndiaHomes"
+  }
+]

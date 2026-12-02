@@ -1,0 +1,24 @@
+{
+  "name": "AquaPure — Water Purifiers & Dealer App",
+  "short_name": "AquaPure",
+  "description": "Shop 50+ RO/UV Water Purifiers, Dispensers, Pumps, Filters & Spares. Customer & Wholesale Dealer App.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b192c",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "/static/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

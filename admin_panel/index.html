@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaPure Admin Panel — Live Operations Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar / Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-box">💧</div>
+        <div>
+          <h1>AquaPure Admin Panel</h1>
+          <p>Live Vercel Operations · Orders, Dealers & Service Desk</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-pill" id="syncStatusPill">
+          <span class="dot"></span>
+          <span id="syncStatusText">Checking Firebase...</span>
+        </span>
+        <button class="btn-outline" id="themeBtn">🌙</button>
+        <button class="btn-primary" id="connectFbBtn">Connect Firebase</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Revenue</span>
+        <strong class="kpi-value" id="kpiRevenue">₹0</strong>
+        <span class="kpi-sub" id="kpiOrdersSub">0 orders total</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Live Orders</span>
+        <strong class="kpi-value" id="kpiOrders">0</strong>
+        <span class="kpi-sub" id="kpiPendingOrders">0 newly placed</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pending Dealers</span>
+        <strong class="kpi-value warn" id="kpiPendingDealers">0</strong>
+        <span class="kpi-sub" id="kpiApprovedDealers">0 approved dealers</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Open Service Tickets</span>
+        <strong class="kpi-value" id="kpiOpenTickets">0</strong>
+        <span class="kpi-sub" id="kpiTotalTickets">0 total requests</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-panel="orders">📦 Live Orders</button>
+      <button class="tab-btn" data-panel="dealers">🤝 Dealer Approvals</button>
+      <button class="tab-btn" data-panel="service">🛠️ Service Desk</button>
+      <button class="tab-btn" data-panel="guide">⚡ Demo & Sync Guide</button>
+    </nav>
+
+    <!-- ==================== ORDERS PANEL ==================== -->
+    <section class="panel active" id="panel-orders">
+      <div class="panel-head">
+        <h2>Customer & Dealer Bulk Orders</h2>
+        <div class="filters">
+          <input type="search" id="orderSearch" placeholder="Search order #, customer, city..." />
+          <select id="orderStatusFilter">
+            <option value="all">All Statuses</option>
+            <option value="Placed">Placed</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Buyer & Role</th>
+              <th>Items</th>
+              <th>Total & Payment</th>
+              <th>Delivery Pin</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== DEALER APPROVALS PANEL ==================== -->
+    <section class="panel" id="panel-dealers">
+      <div class="panel-head">
+        <h2>Dealer Approval Queue</h2>
+        <span class="small-muted">Approving a dealer unlocks Wholesale Pricing in real time on their Mobile App.</span>
+      </div>
+      <div class="dealer-grid" id="dealersGrid"></div>
+    </section>
+
+    <!-- ==================== SERVICE DESK PANEL ==================== -->
+    <section class="panel" id="panel-service">
+      <div class="panel-head">
+        <h2>RO Service & AMC Desk</h2>
+        <select id="serviceStatusFilter">
+          <option value="all">All Tickets</option>
+          <option value="Open">Open</option>
+          <option value="Scheduled">Scheduled</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket #</th>
+              <th>Customer</th>
+              <th>Service & Model</th>
+              <th>Slot & Location</th>
+              <th>Technician</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="serviceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== GUIDE PANEL ==================== -->
+    <section class="panel" id="panel-guide">
+      <div class="guide-card">
+        <h3>Live Sync Verification (For Screen Recording)</h3>
+        <ol>
+          <li>Click <strong>Connect Firebase</strong> above and paste the exact same Firebase Web Config JSON used in the Mobile App.</li>
+          <li>Keep this Vercel Admin Panel open side-by-side with the Mobile App and Firebase Firestore Console.</li>
+          <li>Place an order or book a service in the Mobile App — it appears <strong>automatically</strong> here via Firestore <code>onSnapshot()</code> without refreshing!</li>
+          <li>Update an order status or approve a dealer here — watch Firestore and the Mobile App update live.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase Config Modal -->
+  <div class="modal hidden" id="fbModal">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeFbModal()">✕</button>
+      <h3>Connect Firebase Firestore</h3>
+      <p class="small-muted">Paste your Firebase Web App config JSON. Stored locally in your browser.</p>
+      <textarea id="fbConfigTextarea" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="loadSamplePreview()">Load Sample Preview</button>
+        <button class="btn-primary" onclick="saveFbConfig()">Save & Connect Live</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-area" id="toastArea"></div>
+
+  <script src="./firebase-config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

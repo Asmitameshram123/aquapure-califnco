@@ -1,0 +1,55 @@
+id,sku,name,category,short_tagline,retail_price,wholesale_price,warranty,posted
+PUR-001,AQ-RO-101,AquaPure Royale RO+UV+UF+TDS 12L,Purifiers,7-stage smart RO with digital TDS display,13490,9100,1 Year Onsite + 3 Years Free Service Check,NO
+PUR-002,AQ-CU-102,AquaPure CopperMax Alkaline RO 10L,Purifiers,Infused with 99.9% pure copper & pH 8.5+ alkaline boost,14990,9950,1 Year Comprehensive,NO
+PUR-003,AQ-US-103,AquaPure Sleek Under-Sink RO 8L,Purifiers,Space-saving under-counter RO with chrome faucet,15990,10800,1 Year Comprehensive,NO
+PUR-004,AQ-UV-104,AquaPure EcoLite UV+UF Municipal 8L,Purifiers,Zero-water-wastage UV+UF purifier for low TDS water,7490,4950,1 Year Warranty,NO
+PUR-005,AQ-SS-105,AquaPure SteelGuard Stainless Tank RO 10L,Purifiers,Food-grade 304 stainless steel internal storage tank,17490,11900,2 Years Tank + 1 Year Electrical,NO
+PUR-006,AQ-ZM-106,AquaPure Prime Black Edition RO+MTDS 12L,Purifiers,Matte obsidian finish with high-recovery 60% RO,14290,9600,1 Year Onsite,NO
+PUR-007,AQ-CM-107,AquaPure ProComm 25 LPH Commercial RO,Purifiers,Heavy-duty 25 LPH RO plant for offices & clinics,21990,15200,1 Year Commercial,NO
+PUR-008,AQ-CM-108,AquaPure Industrial 50 LPH RO System,Purifiers,50 LPH continuous purification for schools & cafes,32990,23500,1 Year Commercial,NO
+PUR-009,AQ-GL-109,AquaPure Nova Glass-Front Smart RO 11L,Purifiers,Tempered glass fascia with touch-free IR dispense,18490,12800,1 Year Comprehensive,NO
+PUR-010,AQ-GV-110,AquaPure Gravity Pure Non-Electric 18L,Purifiers,Zero-electricity UF + Activated Carbon tabletop purifier,2890,1850,6 Months,NO
+PUR-011,AQ-HC-111,AquaPure ThermoRO Hot & Ambient Wall RO 9L,Purifiers,Instant 85°C hot water + ambient RO on wall mount,19990,14100,1 Year Onsite,NO
+PUR-012,AQ-B12-112,AquaPure B12 Mineral Boost RO+UV 10L,Purifiers,"Enriched with Magnesium, Calcium & Vitamin B12",12490,8400,1 Year Warranty,NO
+PUR-013,AQ-ZN-113,AquaPure ZincGuard Compact RO 7L,Purifiers,Compact wall-mount purifier for 1-3 member homes,9490,6350,1 Year Warranty,NO
+PUR-014,AQ-QT-114,AquaPure HydroMax Tankless Direct-Flow RO,Purifiers,600 GPD tankless direct-flow fresh water on demand,23490,16500,2 Years Comprehensive,NO
+DIS-001,AQ-DP-201,AquaPure FrostHot Floor Standing Dispenser,Dispensers,"3-tap Hot, Normal & Cold floor-standing cooler",8990,6200,1 Year Compressor,NO
+DIS-002,AQ-DP-202,AquaPure BottomLoad Luxury Water Dispenser,Dispensers,Zero-lift bottom-loading jar dispenser in brushed silver,12990,9100,1 Year Onsite,NO
+DIS-003,AQ-DP-203,AquaPure MiniCool Table-Top Dispenser,Dispensers,Compact countertop hot & cold water dispenser,5490,3750,1 Year Warranty,NO
+DIS-004,AQ-DP-204,AquaPure POU Bottleless RO Dispenser,Dispensers,Direct-plumbing RO purified hot & cold tower,21490,15400,1 Year Comprehensive,NO
+DIS-005,AQ-DP-205,AquaPure FridgeCool Mini-Fridge Dispenser,Dispensers,Hot/Cold dispenser with 20L refrigerated lower cabinet,11990,8450,1 Year Compressor,NO
+DIS-006,AQ-DP-206,AquaPure ChillSteel 40L Institutional Cooler,Dispensers,All-SS-304 heavy-duty water cooler for 100+ users,27490,20500,1 Year Onsite,NO
+DIS-007,AQ-DP-207,AquaPure TouchGlass Matte Black Dispenser,Dispensers,Feather-touch digital panel with UV nozzle sterilizer,14490,10300,1 Year Warranty,NO
+DIS-008,AQ-DP-208,AquaPure USB Portable Auto Jar Pump,Dispensers,Rechargeable one-touch pump for 20L water cans,499,290,6 Months,NO
+DIS-009,AQ-DP-209,AquaPure Ceramic Countertop Crock 10L,Dispensers,Natural cooling ceramic crock with SS lever tap,2690,1750,6 Months Tap Warranty,NO
+DIS-010,AQ-DP-210,AquaPure PetSafe Dual-Bowl RO Dispenser,Dispensers,Tabletop ambient + cold dispenser for modern homes,6790,4600,1 Year Warranty,NO
+PMP-001,AQ-PM-301,AquaPure KemFlo 75 GPD RO Booster Pump,Pumps,Heavy copper-winding 24V DC domestic RO pump,1590,980,1 Year Replacement,NO
+PMP-002,AQ-PM-302,AquaPure GrandForce 100 GPD Booster Pump,Pumps,High-flow 100 GPD pump for high TDS borewell water,1890,1180,1 Year Warranty,NO
+PMP-003,AQ-PM-303,AquaPure Titan 300 GPD Commercial Pump,Pumps,36V/48V heavy commercial RO pump for 25-50 LPH,3790,2550,1 Year Commercial,NO
+PMP-004,AQ-PM-304,AquaPure SilentPro Low-Noise 75 GPD Pump,Pumps,Rubber-isolated <40dB whisper-quiet RO pump,1790,1120,1 Year Warranty,NO
+PMP-005,AQ-PM-305,AquaPure HydroBoost Home Pressure Pump 0.5HP,Pumps,Automatic bathroom & overhead tank pressure booster,5490,3850,1 Year Warranty,NO
+PMP-006,AQ-PM-306,AquaPure 150 GPD Semi-Commercial Pump,Pumps,24V DC high-pressure pump for 15-20 LPH setups,2490,1650,1 Year Warranty,NO
+PMP-007,AQ-PM-307,AquaPure Dosing Pump Chemical 4 LPH,Pumps,Antiscalant & pH dosing pump for commercial RO,6290,4400,1 Year Warranty,NO
+PMP-008,AQ-PM-308,AquaPure Pump Head Repair Kit (75/100 GPD),Pumps,Complete diaphragm & cam assembly for RO pumps,449,260,3 Months,NO
+FLT-001,AQ-FL-401,"AquaPure 10"" Spun PP Sediment Filter (Pack of 4)",Filters,5-micron melt-blown polypropylene pre-filter cartridges,449,240,Consumable,NO
+FLT-002,AQ-FL-402,"AquaPure Inline Sediment Filter 8"" Push-Fit",Filters,High-dirt-holding inline sediment cartridge,275,150,Consumable,NO
+FLT-003,AQ-FL-403,AquaPure Coconut Shell GAC Pre-Carbon Filter,Filters,Activated carbon cartridge removes chlorine & odors,340,195,Consumable,NO
+FLT-004,AQ-FL-404,AquaPure 80 GPD TFC RO Membrane (Up to 2500 TDS),Filters,97% salt rejection thin-film composite RO membrane,990,580,6 Months Performance,NO
+FLT-005,AQ-FL-405,AquaPure 100 GPD High-Recovery RO Membrane,Filters,Fast-fill 100 GPD membrane for 15-18 LPH output,1249,740,6 Months Performance,NO
+FLT-006,AQ-FL-406,AquaPure Active Copper + Alkaline Cartridge,Filters,2-in-1 pH booster & pure copper mineralizer,620,360,Consumable,NO
+FLT-007,AQ-FL-407,AquaPure Hollow Fiber UF Membrane 0.01 Micron,Filters,Bacteria & cyst barrier ultrafiltration cartridge,420,240,Consumable,NO
+FLT-008,AQ-FL-408,AquaPure Post-Carbon Silver Taste Polisher,Filters,Silver-impregnated post-carbon final taste stage,310,175,Consumable,NO
+FLT-009,AQ-FL-409,AquaPure Complete 5-Stage Annual RO Service Kit,Filters,All-in-one Sediment + Carbon + Membrane + Mineral pack,1890,1150,Complete AMC Kit,NO
+FLT-010,AQ-FL-410,AquaPure 11W UV-C Germicidal Lamp,Filters,254nm UV-C 4-pin replacement disinfection tube,350,210,6 Months,NO
+FLT-011,AQ-FL-411,AquaPure Anti-Scalant Polyphosphate Cartridge,Filters,Prevents calcium/magnesium scale on RO membranes,399,230,Consumable,NO
+FLT-012,AQ-FL-412,"AquaPure 20"" Jumbo Commercial Sediment Filter",Filters,Big-Blue 20-inch spun cartridge for 25-50 LPH plants,640,390,Consumable,NO
+SPR-001,AQ-SP-501,AquaPure Digital TDS & Temp Meter,Spares,0-9990 ppm pocket TDS tester with ATC & Hold,349,190,6 Months,NO
+SPR-002,AQ-SP-502,AquaPure 12L Pressurized RO Storage Tank,Spares,NSF-grade butyl bladder tank for under-sink RO,2390,1580,1 Year,NO
+SPR-003,AQ-SP-503,AquaPure 304 SS Gooseneck RO Faucet,Spares,360° swivel brushed stainless sink tap for RO,890,520,1 Year,NO
+SPR-004,AQ-SP-504,AquaPure 24V 2.5A SMPS Power Adapter,Spares,Surge-protected copper-coil 24V DC RO power supply,475,270,6 Months,NO
+SPR-005,AQ-SP-505,AquaPure 24V Brass Solenoid Valve (SV),Spares,Heavy-duty auto water shut-off solenoid valve,290,165,6 Months,NO
+SPR-006,AQ-SP-506,"AquaPure 1/4"" Food-Grade LLDPE Tube (15 Metres)",Spares,BPA-free flexible RO water pipe roll (white),260,140,1 Year,NO
+SPR-007,AQ-SP-507,AquaPure Double O-Ring 1812 Membrane Housing,Spares,Leak-proof RO membrane vessel with wrench & elbow,360,205,1 Year,NO
+SPR-008,AQ-SP-508,AquaPure 20-Piece Quick-Connect Elbow & Tee Kit,Spares,"Assorted 1/4"" push-fit elbows, tees, NRV & FR450",320,175,1 Year,NO
+SPR-009,AQ-SP-509,AquaPure Low & High Pressure Switch Pair,Spares,Dry-run protection LPS + auto tank-cut HPS,310,175,6 Months,NO
+SPR-010,AQ-SP-510,"AquaPure 10"" Pre-Filter Bowl + Brass Diverter Set",Spares,Clear/white external pre-filter housing & tap diverter,540,320,1 Year,NO
